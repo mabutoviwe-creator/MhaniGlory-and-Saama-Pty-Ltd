@@ -1,0 +1,135 @@
+// File: MhaniGloryAndSaamaWebsite.jsx
+import React from "react";
+import { motion } from "framer-motion";
+import { Phone, Mail, MapPin, Truck } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function MhaniGloryAndSaama() {
+  return (
+    <div className="bg-gray-50 text-gray-800">
+      {/* Header */}
+      <header className="bg-blue-900 text-white py-6 shadow-md">
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <h1 className="text-2xl font-bold">MhaniGlory and Saama (Pty) Ltd</h1>
+          <nav className="space-x-6">
+            <a href="#home" className="hover:text-yellow-400">Home</a>
+            <a href="#services" className="hover:text-yellow-400">Services</a>
+            <a href="#team" className="hover:text-yellow-400">Team</a>
+            <a href="#contact" className="hover:text-yellow-400">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="bg-cover bg-center py-24 text-center text-white" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70')" }}>
+        <div className="bg-black bg-opacity-60 p-10 rounded-lg max-w-3xl mx-auto">
+          <motion.h2 className="text-4xl font-bold mb-4" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            Reliable. Efficient. Professional.
+          </motion.h2>
+          <p className="text-lg mb-6">Delivering excellence in logistics and transportation across South Africa.</p>
+          <Button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold">Get a Quote</Button>
+        </div>
+      </section>
+
+      {/* Executive Summary */}
+      <section className="max-w-7xl mx-auto px-6 py-16">
+        <h3 className="text-3xl font-semibold mb-6 text-blue-900">Executive Summary</h3>
+        <p className="text-lg mb-4">
+          MhaniGlory and Saama (Pty) Ltd (Reg. 2024/187172/07) is a logistics and transportation company based in Boksburg, South Africa.
+          We specialize in road freight services including FTL, LTL, refrigerated transport, heavy haul, and time-critical deliveries.
+          Our mission is to provide efficient, reliable, and cost-effective transportation solutions to businesses nationwide.
+        </p>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="bg-blue-50 py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <h3 className="text-3xl font-semibold mb-8 text-blue-900 text-center">Our Services</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              "Full Truck Load (FTL)",
+              "Less Than Truck Load (LTL)",
+              "Refrigerated Transport",
+              "Flatbed Transport",
+              "Heavy Haul",
+              "Time-Critical Delivery",
+              "Logistics Management",
+              "Transshipping",
+              "Import and Export Services"
+            ].map((service) => (
+              <Card key={service} className="shadow-lg hover:shadow-xl transition">
+                <CardContent className="p-6 text-center">
+                  <Truck className="mx-auto mb-3 text-blue-700" />
+                  <h4 className="font-semibold text-lg">{service}</h4>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Management Team */}
+      <section id="team" className="max-w-7xl mx-auto px-6 py-16">
+        <h3 className="text-3xl font-semibold mb-8 text-blue-900 text-center">Management Team</h3>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              name: "Mr. Claytors Dimakatso Marobela",
+              title: "Sales & Marketing Director",
+              desc: "Over 18 years of logistics experience with companies like Aramex, Caterpillar, and DHL. Expert in customer service, SAP, and global logistics systems."
+            },
+            {
+              name: "Mr. Dumi Mkhonza",
+              title: "Operations Manager",
+              desc: "Extensive experience in logistics, warehousing, and finance from Eskom, Anglo American, and Cerenity Projects."
+            },
+            {
+              name: "Ms. Nwabisa R. Mabuto",
+              title: "Financial Manager",
+              desc: "Business Accountant, Tax Practitioner, and Ethics Officer with over 15 years of regulatory and tax compliance expertise."
+            }
+          ].map((member) => (
+            <Card key={member.name} className="shadow-lg">
+              <CardContent className="p-6 text-center">
+                <h4 className="text-xl font-semibold mb-2">{member.name}</h4>
+                <p className="text-blue-800 font-medium mb-2">{member.title}</p>
+                <p>{member.desc}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-blue-900 text-white py-16">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+          <div>
+            <h4 className="text-2xl font-bold mb-4">Contact Us</h4>
+            <p className="flex items-center mb-2"><MapPin className="mr-2" />3889 Okapi Close, Dawn Park Ext 7, Boksburg, 1459</p>
+            <p className="flex items-center mb-2"><Phone className="mr-2" />082 896 2849 / 061 589 4991</p>
+            <p className="flex items-center mb-2"><Mail className="mr-2" />info@saamaglory.co.za</p>
+          </div>
+          <div>
+            <h4 className="text-2xl font-bold mb-4">Our Commitment</h4>
+            <p>
+              We strive for operational excellence through innovation, reliability, and customer satisfaction. 
+              Our mission is to deliver logistics solutions that drive business success.
+            </p>
+          </div>
+          <div>
+            <h4 className="text-2xl font-bold mb-4">Get in Touch</h4>
+            <Button className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold w-full">
+              Send an Inquiry
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-blue-950 text-gray-300 text-center py-4">
+        © {new Date().getFullYear()} MhaniGlory and Saama (Pty) Ltd | Reg: 2024/187172/07 | All Rights Reserved
+      </footer>
+    </div>
+  );
+}
